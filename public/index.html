@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luvaresta Group — Luxury House of Brands & Distribution Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#discover" class="logo">
+        <span class="logo-mark">L</span>
+        <div>
+          <span class="logo-title">LUVARESTA</span>
+          <span class="logo-sub">HOUSE OF BRANDS</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#discover">Brand House</a>
+        <a href="#journey">Customer Journey</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#intelligence">AI & Stack</a>
+        <a href="#mitra">Kemitraan</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="stack-status" class="stack-status" data-tone="ok" role="status" aria-live="polite">Menghubungkan…</span>
+        <button id="open-onboarding-btn" class="btn btn-ghost">Onboarding</button>
+        <button id="open-cart-btn" class="btn btn-outline">Tas (<span id="cart-count">0</span>)</button>
+        <button id="open-importer-btn" class="btn btn-primary">+ Tambah SKU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Brand House -->
+    <section id="discover" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cloudflare Full-Stack &bull; Genspark AI &bull; Multi-Channel</span>
+          <h1>Ekosistem <em>House of Brands</em> Eksklusif, Siap Distribusi ke Seluruh Kanal.</h1>
+          <p class="lead">
+            Dibangun dengan arsitektur berkelas ala Unilever: satu rumah induk terkurasi, ragam lini produk fisik hingga digital,
+            terhubung langsung ke <strong>Lynk.id</strong>, <strong>Shopee</strong>, serta pembayaran <strong>QRIS LinkAja</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#marketplace" class="btn btn-primary">Jelajahi Marketplace</a>
+            <button id="hero-onboarding-btn" class="btn btn-gold">Mulai Guided Onboarding</button>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>3</strong><span>Sub-Brand Terkurasi</span></div>
+            <div><strong>D1 + R2</strong><span>Edge Database & Media</span></div>
+            <div><strong>3 Kanal</strong><span>Lynk.id, Shopee, LinkAja</span></div>
+          </div>
+        </div>
+        <div class="brand-cards" id="brand-grid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Journey -->
+    <section id="journey" class="section section-dark">
+      <div class="container">
+        <div class="section-head light">
+          <span class="eyebrow dark">End-to-End Customer & Partner Journey</span>
+          <h2>Pengalaman Terpandu dari Pengenalan Brand hingga Distribusi</h2>
+          <p>Setiap titik sentuh dirancang untuk konversi ritel maupun ekspansi jaringan mitra B2B.</p>
+        </div>
+        <div class="journey-grid">
+          <div class="journey-card">
+            <span class="step-num">01 / ONBOARDING</span>
+            <h3>Personalisasi Peran</h3>
+            <p>Pengunjung memilih peran (Pembeli Ritel, Mitra Grosir, atau Kreator Digital) untuk tampilan harga yang relevan.</p>
+          </div>
+          <div class="journey-card">
+            <span class="step-num">02 / DISCOVER</span>
+            <h3>Eksplorasi Brand House</h3>
+            <p>Memahami standar mutu, sertifikasi, dan posisi tiap sub-brand di bawah payung Luvaresta.</p>
+          </div>
+          <div class="journey-card">
+            <span class="step-num">03 / EVALUATE</span>
+            <h3>Transparansi Margin</h3>
+            <p>Marketplace internal menampilkan harga ritel, harga mitra, minimum order, dan estimasi profit.</p>
+          </div>
+          <div class="journey-card">
+            <span class="step-num">04 / DISTRIBUTE</span>
+            <h3>Multi-Channel Checkout</h3>
+            <p>Transaksi langsung via QRIS LinkAja atau diarahkan ke listing resmi di Lynk.id dan Shopee.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internal Marketplace -->
+    <section id="marketplace" class="section">
+      <div class="container">
+        <div class="marketplace-header">
+          <div>
+            <span class="eyebrow">Internal Marketplace</span>
+            <h2>Katalog Terkurasi & Pusat Distribusi</h2>
+          </div>
+          <div class="tier-switch" role="group" aria-label="Mode Harga">
+            <button class="tier-btn active" data-tier="retail">Mode Ritel (B2C)</button>
+            <button class="tier-btn" data-tier="wholesale">Mode Mitra Grosir (B2B)</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input id="search-input" type="search" placeholder="Cari produk, SKU, atau deskripsi..." />
+          <select id="brand-filter"><option value="">Semua Sub-Brand</option></select>
+          <select id="category-filter"><option value="">Semua Kategori</option></select>
+          <select id="type-filter">
+            <option value="">Semua Tipe</option>
+            <option value="physical">Produk Fisik</option>
+            <option value="digital">Produk Digital</option>
+            <option value="bundling">Paket Bundling</option>
+          </select>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stack Intelligence: Tavily, Firecrawl, Tinybird -->
+    <section id="intelligence" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Integrasi Intelligence & Telemetry</span>
+          <h2>Konsol Riset Pasar, Scraping Katalog & Analitik Real-Time</h2>
+          <p>Terhubung langsung ke API Workers untuk Tavily, Firecrawl, dan Tinybird.</p>
+        </div>
+        <div class="intel-grid">
+          <div class="intel-card">
+            <h3>Tavily Market Research</h3>
+            <p class="muted">Riset tren produk & harga pasar sebelum meluncurkan SKU baru.</p>
+            <div class="intel-input-row">
+              <input id="tavily-query" value="tren snack UMKM terlaris Indonesia" />
+              <button id="run-tavily-btn" class="btn btn-primary">Riset</button>
+            </div>
+            <pre id="tavily-output" class="intel-output">Siap menjalankan riset pasar...</pre>
+          </div>
+          <div class="intel-card">
+            <h3>Firecrawl Catalog Extractor</h3>
+            <p class="muted">Ekstrak struktur halaman referensi produk untuk diolah ulang di Genspark AI.</p>
+            <div class="intel-input-row">
+              <input id="firecrawl-url" value="https://lynk.id" />
+              <button id="run-firecrawl-btn" class="btn btn-primary">Scrape</button>
+            </div>
+            <pre id="firecrawl-output" class="intel-output">Siap mengekstrak URL referensi...</pre>
+          </div>
+          <div class="intel-card">
+            <h3>Tinybird Real-Time Events</h3>
+            <p class="muted">Kirim & pantau telemetri klik distribusi secara real-time.</p>
+            <button id="run-tinybird-btn" class="btn btn-outline" style="width:100%">Kirim Test Event ke Tinybird</button>
+            <pre id="tinybird-output" class="intel-output">Menunggu event telemetri...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Recruitment -->
+    <section id="mitra" class="section">
+      <div class="container mitra-grid">
+        <div>
+          <span class="eyebrow">Ekspansi Jaringan</span>
+          <h2>Kemitraan Distributor & Reseller Prioritas</h2>
+          <p class="lead">
+            Dapatkan harga grosir bertingkat, akses aset promosi hasil kurasi Genspark AI, dan dukungan pembayaran QRIS LinkAja untuk toko fisik maupun online.
+          </p>
+        </div>
+        <form id="partner-form" class="card form-card">
+          <div class="form-row">
+            <label>Nama Usaha / Toko</label>
+            <input name="business_name" required placeholder="Contoh: Toko Berkah Mandiri" />
+          </div>
+          <div class="form-row two-col">
+            <div><label>Nama Pemilik</label><input name="owner_name" required placeholder="Nama lengkap" /></div>
+            <div><label>WhatsApp</label><input name="whatsapp" required placeholder="0812xxxxxxxx" /></div>
+          </div>
+          <div class="form-row two-col">
+            <div><label>Kota / Kabupaten</label><input name="city" required placeholder="Semarang" /></div>
+            <div>
+              <label>Estimasi Belanja / Bulan</label>
+              <select name="monthly_volume">
+                <option value="1-5 Juta">Rp1 - 5 Juta</option>
+                <option value="5-20 Juta">Rp5 - 20 Juta</option>
+                <option value="> 20 Juta">&gt; Rp20 Juta</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Fokus Sub-Brand</label>
+            <select name="interest_brand">
+              <option value="Semua Brand">Semua Sub-Brand</option>
+              <option value="RasaNusantara">RasaNusantara</option>
+              <option value="Camilia">Camilia</option>
+              <option value="BersihHarian">BersihHarian</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Ajukan Kemitraan</button>
+          <p id="partner-feedback" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Onboarding Wizard Modal -->
+  <dialog id="onboarding-modal" class="modal">
+    <div class="modal-box">
+      <button id="close-onboarding-btn" class="modal-close">&times;</button>
+      <span class="eyebrow">Guided Onboarding</span>
+      <h3>Selamat Datang di Luvaresta Group</h3>
+      <p class="muted">Pilih peran Anda agar kami menyesuaikan tampilan katalog dan rekomendasi distribusi.</p>
+      <form id="onboarding-form" class="form-card" style="margin-top:16px">
+        <div class="role-grid">
+          <label class="role-option">
+            <input type="radio" name="role" value="retail" checked />
+            <strong>Pembeli Ritel</strong>
+            <span>Belanja satuan via Web, Lynk.id, atau Shopee</span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="partner" />
+            <strong>Mitra / Warung B2B</strong>
+            <span>Akses harga grosir & margin reseller</span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="creator" />
+            <strong>Kreator / Affiliate</strong>
+            <span>Distribusi produk digital & link Lynk.id</span>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Tujuan Utama Hari Ini</label>
+          <input name="goal" required value="Menjelajahi produk & kanal distribusi" />
+        </div>
+        <button type="submit" class="btn btn-primary">Terapkan Pengalaman Saya</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Cart & Checkout Drawer Modal -->
+  <dialog id="cart-modal" class="modal">
+    <div class="modal-box">
+      <button id="close-cart-btn" class="modal-close">&times;</button>
+      <h3>Tas Belanja & Checkout</h3>
+      <div id="cart-items" style="margin:14px 0"></div>
+      <form id="cart-checkout-form" class="form-card">
+        <div class="form-row two-col">
+          <div><label>Nama Penerima</label><input name="customer_name" required placeholder="Nama lengkap" /></div>
+          <div><label>WhatsApp / Email</label><input name="customer_contact" required placeholder="0812xxxx" /></div>
+        </div>
+        <div class="form-row">
+          <label>Metode Pembayaran</label>
+          <select name="payment_method">
+            <option value="linkaja_qris">LinkAja / QRIS Instan</option>
+            <option value="va_transfer">Virtual Account Bank</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Buat Pesanan Sekarang</button>
+        <p id="cart-feedback" class="feedback"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Product Detail Modal -->
+  <dialog id="product-modal" class="modal">
+    <div class="modal-box">
+      <button id="close-modal-btn" class="modal-close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <!-- SKU Importer Modal -->
+  <dialog id="importer-modal" class="modal">
+    <div class="modal-box">
+      <button id="close-importer-btn" class="modal-close">&times;</button>
+      <h3>Tambah SKU Baru (Dari Genspark AI)</h3>
+      <form id="sku-form" class="form-card" style="margin-top:12px">
+        <div class="form-row two-col">
+          <div><label>SKU</label><input name="sku" required placeholder="RN-NEW-006" /></div>
+          <div>
+            <label>Tipe</label>
+            <select name="product_type">
+              <option value="physical">Fisik</option>
+              <option value="digital">Digital</option>
+              <option value="bundling">Bundling</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row"><label>Nama Produk</label><input name="name" required placeholder="Nama produk" /></div>
+        <div class="form-row two-col">
+          <div><label>Brand ID (1-3)</label><input name="brand_id" type="number" min="1" max="3" value="1" required /></div>
+          <div><label>Kategori ID (1-3)</label><input name="category_id" type="number" min="1" max="3" value="1" required /></div>
+        </div>
+        <div class="form-row two-col">
+          <div><label>Harga Ritel (Rp)</label><input name="price_retail" type="number" required value="35000" /></div>
+          <div><label>Harga Mitra (Rp)</label><input name="price_wholesale" type="number" required value="26000" /></div>
+        </div>
+        <div class="form-row"><label>Deskripsi Singkat</label><input name="short_desc" required placeholder="Ringkasan produk hasil Genspark AI" /></div>
+        <div class="form-row two-col">
+          <div><label>Link Lynk.id</label><input name="lynk_url" placeholder="https://lynk.id/..." /></div>
+          <div><label>Link Shopee</label><input name="shopee_url" placeholder="https://shopee.co.id/..." /></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan ke Cloudflare D1</button>
+        <p id="sku-feedback" class="feedback"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Luvaresta Group</strong> &mdash; Luxury House of Brands &amp; Distribution Hub</span>
+      <span>Cloudflare Workers &bull; D1 &bull; R2 &bull; KV &bull; Tavily &bull; Firecrawl &bull; Tinybird</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

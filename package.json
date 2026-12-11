@@ -1,0 +1,26 @@
+{
+  "name": "luvaresta-platform",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Enterprise House of Brands, Luxury UX Journey, Onboarding, and Internal Marketplace on Cloudflare Full-Stack (Workers, D1, R2, KV) with Tavily, Firecrawl, Tinybird, Genspark AI, Lynk.id, Shopee, and LinkAja.",
+  "scripts": {
+    "dev": "npm run build && wrangler pages dev dist --d1=DB --kv=CACHE --r2=MEDIA --ip 0.0.0.0 --port 3000 --persist-to .wrangler/state",
+    "build": "node scripts/gen-sql.mjs && node scripts/build.mjs",
+    "preview": "npm run build && wrangler pages dev dist --d1=DB --kv=CACHE --r2=MEDIA",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name luvaresta-platform --branch main",
+    "gen:sql": "node scripts/gen-sql.mjs",
+    "db:init:local": "wrangler d1 execute luvaresta_db --local --file=./schema.sql",
+    "db:seed:local": "wrangler d1 execute luvaresta_db --local --file=./seed.sql",
+    "db:init:remote": "wrangler d1 execute luvaresta_db --remote --file=./schema.sql",
+    "db:seed:remote": "wrangler d1 execute luvaresta_db --remote --file=./seed.sql",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

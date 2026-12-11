@@ -1,0 +1,9 @@
+# Salin file ini menjadi .dev.vars untuk pengembangan lokal.
+# Untuk produksi (Cloudflare Pages), gunakan:
+#   npx wrangler pages secret put <NAMA_SECRET> --project-name <project>
+
+TAVILY_API_KEY=tvly-xxxxxxxxxxxxxxxxxxxx
+FIRECRAWL_API_KEY=fc-xxxxxxxxxxxxxxxxxxxx
+TINYBIRD_TOKEN=p.xxxxxxxxxxxxxxxxxxxx
+TINYBIRD_HOST=https://api.tinybird.co
+LINKAJA_MERCHANT_ID=LVR-MERCHANT-001
