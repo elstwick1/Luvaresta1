@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "luvaresta_db",
-      "database_id": "PENDING_D1_ID"
+      "database_id": "2c5c8792-698a-47b7-b15f-ab350a528804"
     }
   ],
   "r2_buckets": [
@@ -20,7 +20,7 @@
   "kv_namespaces": [
     {
       "binding": "CACHE",
-      "id": "PENDING_KV_ID"
+      "id": "4da01019b1924412ab0feacab1ff3151"
     }
   ]
 }
